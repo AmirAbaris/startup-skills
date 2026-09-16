@@ -6,9 +6,10 @@ The workflow itself — the pipeline order and what each stage does — lives in
 
 ## What's in here
 
-Nothing reimplemented. This repo sequences three external skill sources into one pipeline:
+Nothing reimplemented. This repo sequences four external skill sources into one pipeline:
 
 - [mattpocock/skills](https://github.com/mattpocock/skills) — `grill-with-docs`, `grilling`, `domain-modeling`, `to-spec`, `to-tickets`, `implement`, `code-review` — the idea → ship spine.
+- [david215/agents](https://github.com/david215/agents) — `setup-matt-pocock-skills` — configures a project's issue tracker, triage labels, and domain-document layout before issue-based stages run.
 - [cursor/plugins](https://github.com/cursor/plugins) (`unslop`) — strips AI-slop phrasing from generated prose.
 - [AmirAbaris/mapping-external-data-to-domain-models](https://github.com/AmirAbaris/mapping-external-data-to-domain-models) — the DTO → domain mapping pattern this workflow applies during implementation.
 
@@ -16,6 +17,7 @@ Nothing reimplemented. This repo sequences three external skill sources into one
 
 ```bash
 npx skills@latest add mattpocock/skills --skill grill-with-docs grilling domain-modeling to-spec to-tickets implement code-review
+npx skills add david215/agents@setup-matt-pocock-skills
 npx skills add https://github.com/cursor/plugins --skill unslop
 npx skills add AmirAbaris/mapping-external-data-to-domain-models
 

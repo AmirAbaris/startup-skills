@@ -6,10 +6,13 @@ Copy this file (or symlink it) into every project that should follow the same wo
 
 `grill-with-docs` is a one-line delegator — it does nothing without `grilling` and `domain-modeling`, so all three must be installed together.
 
+Before the first issue-based stage in a new repository, run `/setup-matt-pocock-skills`. It records the issue tracker, triage-label conventions, and domain-document layout that the later stages use.
+
 ## The spine
 
 Run these in order for any change big enough to warrant planning. Each stage's output is the next stage's input.
 
+0. **`/setup-matt-pocock-skills`** — Run once in each repository before the first issue-based stage. Records the issue tracker, triage-label vocabulary, and domain-document layout.
 1. **`/grill-with-docs`** — Interview a fuzzy idea against the existing domain model. Resolves terminology into `CONTEXT.md` the moment it resolves (not batched), and writes hard-to-reverse decisions to `docs/adr/`. Use for changes that settle in one session; use `/wayfinder` instead for multi-session efforts.
 2. **`/to-spec`** — Synthesizes the grilling conversation into a formal spec, published to the issue tracker. No new interview — it uses the shared understanding `/grill-with-docs` already produced.
 3. **`/to-tickets`** — Breaks the spec into tickets with explicit blocking edges (which tickets must finish before others can start).
