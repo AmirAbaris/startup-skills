@@ -16,7 +16,13 @@ Run these in order for any change big enough to warrant planning. Each stage's o
 1. **`/grill-with-docs`** — Interview a fuzzy idea against the existing domain model. Resolves terminology into `CONTEXT.md` the moment it resolves (not batched), and writes hard-to-reverse decisions to `docs/adr/`. Use for changes that settle in one session; use `/wayfinder` instead for multi-session efforts.
 2. **`/to-spec`** — Synthesizes the grilling conversation into a formal spec, published to the issue tracker. No new interview — it uses the shared understanding `/grill-with-docs` already produced.
 3. **`/to-tickets`** — Breaks the spec into tickets with explicit blocking edges (which tickets must finish before others can start).
-4. **`/implement`** — Executes the tickets. When a ticket touches external data (API responses, DB rows, GraphQL payloads), apply the `mapping-external-data-to-domain-models` pattern: DTOs mirror the wire format, a domain layer holds the app's preferred shape, and pure mapper functions (`toUser()`, etc.) are the only code allowed to import a DTO.
+4. **`/implement`** — Executes the tickets.
+
+   Before editing files, check the current branch and working tree. Never implement directly on the repository's default branch (usually `main` or `master`). If the current branch is the default branch, create a feature branch from it named `feature/<feature-slug>`. Keep all tickets for the same feature on that branch. If the current branch belongs to other work, create a branch for this feature before editing.
+
+   After the implementation is ready for review, commit its changes on the feature branch and push it to the configured remote. Set the upstream on the first push, for example `git push -u origin <branch>`, then push later commits to the same branch. Preserve unrelated working-tree changes and do not include them in implementation commits.
+
+   When a ticket touches external data (API responses, DB rows, GraphQL payloads), apply the `mapping-external-data-to-domain-models` pattern: DTOs mirror the wire format, a domain layer holds the app's preferred shape, and pure mapper functions (`toUser()`, etc.) are the only code allowed to import a DTO.
 5. **`/code-review`** — Quality gate on the resulting diff.
 
 ```
